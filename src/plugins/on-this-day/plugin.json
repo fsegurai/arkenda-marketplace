@@ -1,0 +1,21 @@
+{
+  "id": "on-this-day",
+  "name": "On this day",
+  "description": "A widget with the notes you wrote on today's date in earlier years, newest year first, each linked to its note.",
+  "publisher": "arkenda",
+  "categories": [
+    "dates",
+    "navigation"
+  ],
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/on-this-day",
+  "releases": {
+    "1.0.0": {
+      "publisherSignature": {
+        "kid": "arkenda-202612-f37fd0",
+        "sig": "8uulMu0WsIS6U5/aRrhLmsnh9J3Or8BeZdxrq9/H3BB8zS9VXmUf0Z4JsHyGakTthLGZFiGCIIJnaWDJkTQ+DA=="
+      },
+      "changelog": "A widget for the dashboard and the Widgets panel with the notes you wrote on today's date in earlier years, newest year first.; Daily notes count by the date in their title, other notes by their created date.; Settings: the exact day or three days around it, whether to include daily notes, and how many notes per year.",
+      "date": "2026-12-22"
+    }
+  }
+}
