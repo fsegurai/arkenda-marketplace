@@ -1,5 +1,6 @@
 {
   "name": "arkenda-marketplace",
+  "version": "1.0.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "description": "The plugin registry of Arkenda: publishers, plugin releases and the revocation list, published as a signed catalog.",
