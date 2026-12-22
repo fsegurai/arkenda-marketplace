@@ -1,0 +1,21 @@
+{
+  "id": "table-extras",
+  "name": "Table extras",
+  "description": "Sort a Markdown table by the column at the caret, transpose it, and convert between CSV or TSV and tables, in place in the editor.",
+  "publisher": "arkenda",
+  "categories": [
+    "tables",
+    "editing"
+  ],
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/table-extras",
+  "releases": {
+    "1.0.0": {
+      "publisherSignature": {
+        "kid": "arkenda-202612-f37fd0",
+        "sig": "XbKDFyMXW8lhPk8LItXpPvUTWNppsuHNBS0lPdDkNIbDHMrgV3j8nDLeREfDRwVsftAvNC4wKR18FVz9rRmFCg=="
+      },
+      "changelog": "Sort a Markdown table by the column at the caret, ascending or descending; numbers sort as numbers.; Transpose a table: rows become columns.; Turn selected CSV or TSV text into a table, and a table back into CSV, in place.; Every change is one undo step, and only runs when you choose a command.",
+      "date": "2026-12-22"
+    }
+  }
+}
