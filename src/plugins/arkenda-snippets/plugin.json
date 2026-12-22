@@ -1,0 +1,21 @@
+{
+  "id": "arkenda-snippets",
+  "name": "Arkenda Snippets",
+  "description": "Six note templates as snippets: meeting notes, 1:1, weekly review, daily journal, project brief and decision record, with dates and fields to  fill.",
+  "publisher": "arkenda",
+  "categories": [
+    "writing",
+    "dates"
+  ],
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/arkenda-snippets",
+  "releases": {
+    "1.0.0": {
+      "publisherSignature": {
+        "kid": "arkenda-202612-f37fd0",
+        "sig": "5CizOZrK5oYPPMmgP6q878Aejuf15uCE9SL0JNiQ+AhJAez+3V/T67SfH+x4JD6Z0Esi71QOtWXzBiDUHCu4Cw=="
+      },
+      "changelog": "Six snippets: meeting notes (;meeting), 1:1 (;1on1), weekly review (;weekly), daily journal (;journal), project brief (;brief) and decision record (;decision).; Each fills in today's date and puts the caret where you start writing.",
+      "date": "2026-12-22"
+    }
+  }
+}
