@@ -1,0 +1,9 @@
+{
+  "name": "arkenda-marketplace",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "The plugin registry of Arkenda: publishers, plugin releases and the revocation list, published as a signed catalog.",
+  "scripts": {
+    "ci:check": "bun tools/arkenda-registry.js build src .cache/site-check --generated-at 2026-01-01T00:00:00Z"
+  }
+}

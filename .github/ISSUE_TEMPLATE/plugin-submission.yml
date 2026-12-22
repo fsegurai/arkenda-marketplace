@@ -1,0 +1,76 @@
+name: Plugin submission
+description: Submit a signed plugin package by link. A maintainer reviews it and, if approved, imports a copy into the marketplace.
+title: "Plugin submission: <plugin id> <version>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [CONTRIBUTING.md](https://github.com/fsegurai/arkenda-marketplace/blob/main/CONTRIBUTING.md) first: you check, key and sign the release with the registry tool,
+        host the package zip over https, and paste the link and the public values below.
+
+        **NEVER paste a private key** (`ARKENDA_PUBLISHER_SIGNING_KEY`, the `.private` file or anything `publisher-key` printed
+        as "the private key"). This form takes public data only. An issue is public: a leaked key must be replaced.
+  - type: input
+    id: url
+    attributes:
+      label: Package URL
+      description: An https link to the package zip (arkenda-plugin.json, its entry file and assets), at most 5 MiB. It stays available until the maintainer has imported it.
+      placeholder: https://example.com/my-plugin-1.0.0.zip
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin id
+      placeholder: word-count
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: signature
+    attributes:
+      label: publisherSignature
+      description: 'The `{ "kid": "...", "sig": "..." }` that `sign-release` printed. It is public.'
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: publisher
+    attributes:
+      label: Publisher entry (new publishers only)
+      description: The entry `publisher-key` printed (id, name, keys with kid and publicKey). Public keys only. Leave empty if your publisher is already listed.
+      render: json
+  - type: textarea
+    id: entry
+    attributes:
+      label: Plugin entry (new plugins only)
+      description: "`id`, `name`, `description`, `publisher`, `categories` and `repository` (https), and optionally `author` and `homepage`. Leave empty for a new version of a listed plugin."
+      render: json
+  - type: textarea
+    id: changelog
+    attributes:
+      label: Changelog (optional)
+      description: A short Markdown note, up to 2000 characters.
+  - type: input
+    id: source
+    attributes:
+      label: Source repository
+      description: Where a reviewer can build the same bundle bytes from.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I accept section 5 of the [LICENSE](https://github.com/fsegurai/arkenda-marketplace/blob/main/LICENSE) (my plugin keeps its own license, and I let the Marketplace host, sign, list and, when needed, revoke it).
+          required: true
+        - label: I did not paste a private key in this issue.
+          required: true

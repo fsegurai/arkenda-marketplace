@@ -1,0 +1,42 @@
+Arkenda Marketplace License
+
+Copyright (c) 2026 fsegurai. All rights reserved.
+
+This license covers this repository and what is built from it: the registry data (src/registry.json and the
+catalog entries in src/plugins/<id>/plugin.json), the registry tool (tools/), the workflows and pipelines, the
+community website, and the signed catalog and revocation list published from them (together, the "Marketplace").
+It does not cover the plugins listed in the Marketplace (section 4).
+
+1. Use. You may read the Marketplace, and you may fetch and use the published catalog, revocation list and
+   community website with Arkenda or to find plugins for it, free of charge.
+
+2. The registry tool. You may run the registry tool (tools/arkenda-registry.js) only to check, sign and prepare
+   submissions to this Marketplace, and to verify what it publishes.
+
+3. Restrictions. You may not sell the Marketplace or any part of it; run, publish or distribute a copy or
+   modified version of it, or of its catalog, as a registry, store or catalog of your own; or remove or alter
+   this license or the copyright notices. Linking to the Marketplace and its plugin pages is welcome.
+
+4. Plugins. Each plugin release under src/plugins/<id>/<version>/ belongs to its author and is licensed under
+   the terms its author declares (the "license" field of its manifest and any license file in the release).
+   Nothing in this license limits or changes those terms.
+
+5. Submissions. By opening a pull request or otherwise submitting a plugin, a publisher key or other material
+   (a "Submission") to the Marketplace, you confirm that you have the right to do so, and you grant fsegurai a
+   worldwide, non-exclusive, royalty-free license to host, copy, mirror, sign, list, describe, display,
+   promote and distribute the Submission through the Marketplace and Arkenda, including its name, icon,
+   screenshots and description. You also agree that fsegurai may refuse, delist or revoke any release at any
+   time, including through the revocation list that Arkenda devices follow. This license continues for
+   copies already distributed and for the Marketplace's history after a release is delisted.
+
+6. No warranty. THE MARKETPLACE AND THE PLUGINS IN IT ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE AND NON-INFRINGEMENT. A listing, a review or a signature is not an endorsement or a guarantee of a
+   plugin's safety or quality.
+
+7. Limitation of liability. IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE MARKETPLACE, ANY PLUGIN LISTED IN IT, OR THE USE OR OTHER DEALINGS IN THEM.
+
+8. Termination. This license ends automatically if you break its terms; you must then stop using the
+   Marketplace in the ways this license allows. Section 5 survives termination.

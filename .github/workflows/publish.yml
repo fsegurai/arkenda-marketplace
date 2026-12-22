@@ -1,0 +1,67 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two deploys never overlap; a newer push waits for the running one instead of cancelling it half way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+      # The secrets reach only the two steps that need them, never the build.
+      - name: Require the signing secrets
+        env:
+          ARKENDA_REGISTRY_SIGNING_KEY: ${{ secrets.ARKENDA_REGISTRY_SIGNING_KEY }}
+          ARKENDA_REGISTRY_KID: ${{ secrets.ARKENDA_REGISTRY_KID }}
+        run: |
+          missing=0
+          [ -n "$ARKENDA_REGISTRY_SIGNING_KEY" ] || { echo "::error::The secret ARKENDA_REGISTRY_SIGNING_KEY is not set (Settings > Secrets and variables > Actions)."; missing=1; }
+          [ -n "$ARKENDA_REGISTRY_KID" ] || { echo "::error::The secret ARKENDA_REGISTRY_KID is not set (Settings > Secrets and variables > Actions)."; missing=1; }
+          exit "$missing"
+      # generatedAt must grow from one publish to the next: devices refuse an older catalog as a rollback.
+      - name: Build the registry
+        run: bun tools/arkenda-registry.js build src site --generated-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - name: Sign the registry documents
+        env:
+          ARKENDA_REGISTRY_SIGNING_KEY: ${{ secrets.ARKENDA_REGISTRY_SIGNING_KEY }}
+          ARKENDA_REGISTRY_KID: ${{ secrets.ARKENDA_REGISTRY_KID }}
+        run: bun tools/arkenda-registry.js sign site
+      # The registry tool is served for authors (CONTRIBUTING.md). It is not signed and not part of the catalog.
+      - name: Serve the registry tool
+        run: |
+          mkdir -p site/tools
+          cp tools/arkenda-registry.js site/tools/arkenda-registry.js
+      - name: Keep GitHub Pages from running Jekyll
+        run: touch site/.nojekyll
+      # v3 keeps dotfiles (.nojekyll); v4 leaves them out.
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
