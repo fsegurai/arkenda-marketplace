@@ -1,0 +1,20 @@
+{
+  "id": "arkenda-holidays",
+  "name": "Arkenda Holidays",
+  "description": "Holiday themes, Christmas, Holy Week, Costa Rica Independence Day and New Year, each with a light and a dark scheme, a Contrast More palette and matching editor themes.",
+  "publisher": "arkenda",
+  "categories": [
+    "interface"
+  ],
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/arkenda-holidays",
+  "releases": {
+    "1.0.0": {
+      "publisherSignature": {
+        "kid": "arkenda-202612-f37fd0",
+        "sig": "jv6FdH9pt+2ByyIIGGGQdKz5YB2RPBOYM8Y3FSnlKHlbCuUmzSFg92erQwejQbpnEcC6nrqLrRgDp1EjSdkjAw=="
+      },
+      "changelog": "Holiday themes: Christmas, Holy Week, Costa Rica Independence Day and New Year.; Each in light and dark, with Contrast More palettes for both.; Matching editor themes for every theme, light and dark.",
+      "date": "2026-12-22"
+    }
+  }
+}
